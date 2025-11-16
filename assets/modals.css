@@ -1,0 +1,93 @@
+/* assets/modals.css */
+
+/* Modal Arka Planı */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Modal İçerik Kutusu */
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+/* Modal Başlığı */
+.modal-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937; /* gray-800 */
+    margin-bottom: 0.5rem;
+}
+
+/* Modal Mesajı */
+.modal-message {
+    font-size: 1rem;
+    color: #4b5563; /* gray-600 */
+    margin-bottom: 1.5rem;
+}
+
+/* Modal Buton Alanı */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Genel Buton Stili */
+.modal-button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Onay (Evet) Butonu */
+#modal-confirm-btn {
+    background-color: #10b981; /* green-500 */
+    color: white;
+}
+
+#modal-confirm-btn:hover {
+    background-color: #059669; /* green-600 */
+}
+
+/* İptal (Hayır) Butonu */
+#modal-cancel-btn {
+    background-color: #ef4444; /* red-500 */
+    color: white;
+}
+
+#modal-cancel-btn:hover {
+    background-color: #dc2626; /* red-600 */
+}
