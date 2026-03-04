@@ -36,9 +36,9 @@ def index():
 
     # Ürünleri ve kategorileri çek
     cursor.execute("""
-        SELECT products.id, products.name, products.description, products.price, 
-            products.image_url, products.category_id, categories.name AS category_name 
-        FROM products 
+        SELECT products.id, products.name, products.description, products.price,
+            products.image_url, products.category_id, categories.name AS category_name
+        FROM products
         JOIN categories ON products.category_id = categories.id
     """)
     products = cursor.fetchall()
@@ -46,7 +46,7 @@ def index():
     # Logo URL'sini çek
     cursor.execute("SELECT logo_url FROM settings WHERE id = 1")
     logo_data = cursor.fetchone()
-    
+
     logo_url = logo_data[0] if logo_data else "/static/default-logo.png"
 
     cursor.close()
@@ -56,7 +56,7 @@ def index():
     for category in categories:
         category_id, category_name = category
         category_products = [product for product in products if product[5] == category_id]
-        
+
         if category_products:  # Eğer bu kategoride ürün varsa ekle
             categorized_products[category_name] = category_products
 
@@ -86,19 +86,19 @@ def admin_dashboard():
 
     cursor = mysql.connection.cursor()
     cursor.execute("""
-        SELECT products.id, products.name, products.description, products.price, 
-            products.image_url, categories.name AS category_name 
-        FROM products 
+        SELECT products.id, products.name, products.description, products.price,
+            products.image_url, categories.name AS category_name
+        FROM products
         JOIN categories ON products.category_id = categories.id
     """)
     products = cursor.fetchall()
-    
 
-    
+
+
     if 'admin_id' not in session:
         return redirect(url_for('login'))
     cursor = mysql.connection.cursor()
-    
+
     cursor.execute("SELECT * FROM categories")
     categories = cursor.fetchall()
     return render_template('admin_dashboard.html', products=products, categories=categories)
@@ -108,14 +108,14 @@ def admin_dashboard():
 def admin_update_domain():
     if 'admin_id' not in session:
         return redirect(url_for('login'))
-    
+
     if request.method == 'POST':
         domain = request.form['domain']
         cursor = mysql.connection.cursor()
         cursor.execute("UPDATE admins SET domain = %s WHERE id = %s", (domain, session['admin_id']))
         mysql.connection.commit()
         return redirect(url_for('admin_dashboard'))
-    
+
     return render_template('admin_update_domain.html')
 
 # Kategori Ekleme
@@ -123,14 +123,14 @@ def admin_update_domain():
 def add_category():
     if 'admin_id' not in session:
         return redirect(url_for('login'))
-    
+
     if request.method == 'POST':
         category_name = request.form['category_name']
         cursor = mysql.connection.cursor()
         cursor.execute("INSERT INTO categories (name) VALUES (%s)", (category_name,))
         mysql.connection.commit()
         return redirect(url_for('admin_dashboard'))
-    
+
     return render_template('add_category.html')
 
 # Yeni Ürün Ekleme
@@ -138,20 +138,20 @@ def add_category():
 def add_product():
     if 'admin_id' not in session:
         return redirect(url_for('login'))
-    
+
     cursor = mysql.connection.cursor()
     cursor.execute("SELECT * FROM categories")
     categories = cursor.fetchall()
-    
+
     if request.method == 'POST':
         name = request.form['name']
         description = request.form['description']
         price = request.form['price']
         category_id = request.form['category_id']
-        
+
         # Resim URL veya yerel dosya seçimi
         image_url = request.form['image_url']
-        
+
         # Eğer yerel dosya yüklenmişse
         if 'image' in request.files:
             file = request.files['image']
@@ -160,13 +160,13 @@ def add_product():
                 file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
                 file.save(file_path)
                 image_url = url_for('static', filename=f'uploads/{filename}')  # URL'yi MySQL'e kaydediyoruz
-        
+
         # Veritabanına yeni ürünü ekliyoruz
         cursor.execute("INSERT INTO products (name, description, price, category_id, image_url) VALUES (%s, %s, %s, %s, %s)",
                        (name, description, price, category_id, image_url))
         mysql.connection.commit()
         return redirect(url_for('admin_dashboard'))
-    
+
     return render_template('add_product.html', categories=categories)
 
 # Ürün Silme
@@ -246,12 +246,12 @@ def admin_orders():
             created_at = datetime.strptime(created_at, "%Y-%m-%d %H:%M:%S")
 
         parsed_orders.append({
-            "order_ids": [order_id], 
-            "table_number": table_number, 
-            "items": items, 
+            "order_ids": [order_id],
+            "table_number": table_number,
+            "items": items,
             "total_price": round(sum(float(i['price']) * int(i['quantity']) for i in items), 2),  # Burada virgül doğru yerde olmalı
 
-            "status": status, 
+            "status": status,
             "created_at": created_at
         })
 
@@ -327,7 +327,7 @@ def logout():
 @app.route('/edit_product/<int:product_id>', methods=['GET', 'POST'])
 def edit_product(product_id):
     cursor = mysql.connection.cursor()
-    
+
     if request.method == 'POST':
         name = request.form['name']
         description = request.form['description']
@@ -351,14 +351,14 @@ def edit_product(product_id):
 
         # Eğer ne URL ne de dosya girilmediyse, eski resim korunur
         if not image_url:
-            image_url = old_image  
+            image_url = old_image
 
         cursor.execute("""
-            UPDATE products 
+            UPDATE products
             SET name = %s, description = %s, price = %s, category_id = %s, image_url = %s
             WHERE id = %s
         """, (name, description, price, category_id, image_url, product_id))
-        
+
         mysql.connection.commit()
         cursor.close()
         return redirect('/admin_dashboard')
@@ -379,6 +379,38 @@ def edit_product(product_id):
 @app.route('/check_session')
 def check_session():
     return jsonify({"session": dict(session)})
+
+@app.route('/pos')
+def pos():
+    cursor = mysql.connection.cursor()
+
+    # Kategorileri çek
+    cursor.execute("SELECT id, name FROM categories")
+    categories = cursor.fetchall()
+
+    # Ürünleri ve kategorileri çek
+    cursor.execute("""
+        SELECT products.id, products.name, products.description, products.price,
+            products.image_url, products.category_id, categories.name AS category_name
+        FROM products
+        JOIN categories ON products.category_id = categories.id
+    """)
+    products = cursor.fetchall()
+
+    cursor.close()
+
+    # Kategorilere göre ürünleri ayır
+    categorized_products = {}
+    for category in categories:
+        category_id, category_name = category
+        category_products = [
+            {'id': p[0], 'name': p[1], 'description': p[2], 'price': float(p[3]), 'image_url': p[4], 'category_id': p[5], 'category_name': p[6]}
+            for p in products if p[5] == category_id
+        ]
+        if category_products:
+            categorized_products[category_name] = category_products
+
+    return render_template('pos.html', categories=categories, products=products, categorized_products=categorized_products)
 
 if __name__ == '__main__':
     app.run(debug=True)
