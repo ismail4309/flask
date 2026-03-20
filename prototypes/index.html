@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Menu Prototype</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-royal">
+    <div class="theme-selector">
+        <button onclick="setTheme('royal')">Royal</button>
+        <button onclick="setTheme('zen')">Zen</button>
+        <button onclick="setTheme('midnight')">Midnight</button>
+    </div>
+
+    <!-- Banner -->
+    <header class="hero-banner">
+        <div class="banner-overlay"></div>
+        <div class="logo-container">
+            <img src="https://via.placeholder.com/120x120" alt="Logo" class="logo">
+        </div>
+    </header>
+
+    <!-- Category Nav -->
+    <nav class="category-nav">
+        <div class="scroll-container">
+            <div class="category-item active">Ana Yemekler</div>
+            <div class="category-item">Ara Sıcaklar</div>
+            <div class="category-item">Tatlılar</div>
+            <div class="category-item">İçecekler</div>
+            <div class="category-item">Salatalar</div>
+        </div>
+    </nav>
+
+    <!-- Search & Cart -->
+    <div class="utility-bar">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Ürün ara...">
+        </div>
+        <div class="cart-trigger">
+            <i class="fas fa-shopping-basket"></i>
+            <span class="badge">3</span>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <main class="menu-content">
+        <div class="section-header">
+            <h2 class="section-title">Ana Yemekler</h2>
+        </div>
+        <div class="product-grid">
+            <!-- Product Card -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Ürün">
+                    <div class="price-tag">450 ₺</div>
+                </div>
+                <div class="product-details">
+                    <h3>Özel Soslu Bonfile</h3>
+                    <p class="description">Taze baharatlarla marine edilmiş, 200gr ızgara bonfile.</p>
+                    <div class="product-footer">
+                        <button class="btn-add-to-cart">SEPETE EKLE</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1544124499-58912cbddaad?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Ürün">
+                    <div class="price-tag">380 ₺</div>
+                </div>
+                <div class="product-details">
+                    <h3>Kuzu İncik</h3>
+                    <p class="description">Ağır ateşte pişmiş, patates püresi eşliğinde.</p>
+                    <div class="product-footer">
+                        <button class="btn-add-to-cart">SEPETE EKLE</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Ürün">
+                    <div class="price-tag">320 ₺</div>
+                </div>
+                <div class="product-details">
+                    <h3>Izgara Çipura</h3>
+                    <p class="description">Mevsim sebzeleri ve roka salatası ile.</p>
+                    <div class="product-footer">
+                        <button class="btn-add-to-cart">SEPETE EKLE</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Ürün">
+                    <div class="price-tag">120 ₺</div>
+                </div>
+                <div class="product-details">
+                    <h3>Akdeniz Salatası</h3>
+                    <p class="description">Beyaz peynir, zeytin ve özel nar ekşili sos ile.</p>
+                    <div class="product-footer">
+                        <button class="btn-add-to-cart">SEPETE EKLE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Actions -->
+    <div class="floating-actions">
+        <div class="fab fab-search">
+            <i class="fas fa-search"></i>
+        </div>
+        <div class="fab fab-bell">
+            <i class="fas fa-bell"></i>
+        </div>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            document.body.className = 'theme-' + theme;
+        }
+    </script>
+</body>
+</html>
